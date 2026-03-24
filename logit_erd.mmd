@@ -1,0 +1,58 @@
+erDiagram
+    USERS {
+        UUID id PK
+        user_role role
+        verification_status verification_status
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+
+    PROFILES {
+        UUID id PK
+        UUID user_id FK
+        VARCHAR tax_id
+        TEXT company_name
+        TEXT legal_address
+        TEXT license_no
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+
+    VEHICLES {
+        UUID id PK
+        UUID carrier_id FK
+        TEXT plate_number
+        truck_type type
+        NUMERIC max_weight
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+
+    LOADS {
+        UUID id PK
+        UUID shipper_id FK
+        TEXT origin_city
+        TEXT destination_city
+        TEXT cargo_type
+        NUMERIC weight
+        NUMERIC price_offered
+        load_status status
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+
+    BIDS {
+        UUID id PK
+        UUID load_id FK
+        UUID carrier_id FK
+        NUMERIC bid_price
+        bid_status status
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+
+    USERS ||--|| PROFILES : has
+    USERS ||--o{ VEHICLES : owns
+    USERS ||--o{ LOADS : posts
+    USERS ||--o{ BIDS : places
+    LOADS ||--o{ BIDS : receives

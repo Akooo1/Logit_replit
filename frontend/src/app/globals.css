@@ -1,0 +1,21 @@
+@import "../styles/tokens.css";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  font-family: Inter, Arial, sans-serif;
+}
+
+button,
+select,
+input {
+  min-height: var(--touch-target);
+  font-size: var(--font-size-body);
+}

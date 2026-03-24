@@ -1,0 +1,27 @@
+:root {
+  /* Google Stitch design tokens applied as CSS custom properties. */
+  --color-bg: #0f172a;
+  --color-surface: #111827;
+  --color-surface-alt: #1f2937;
+  --color-text: #f9fafb;
+  --color-text-muted: #d1d5db;
+  --color-primary: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #38bdf8;
+
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --font-size-body: 18px;
+  --font-size-title: 24px;
+  --font-weight-regular: 500;
+  --font-weight-bold: 700;
+
+  --touch-target: 48px;
+}

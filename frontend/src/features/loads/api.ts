@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Load } from "./types";
 
-const API_BASE = "/api/v1";
+const API_BASE = `${process.env.NEXT_PUBLIC_API_BASE_URL ?? ""}/api/v1`;
 
 async function getLoads(): Promise<Load[]> {
   const res = await fetch(`${API_BASE}/loads`);
